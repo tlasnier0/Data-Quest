@@ -33,7 +33,7 @@ def main() -> None:
     for i in range(10):
         player, action = next(stream)
         events.append(next(stream))
-    print("Built list of 10 events: ", events)
+    print("Built list of 10 events:", events)
 
     for event in consume_event(events):
         print("Got event from list:", event)
