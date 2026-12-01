@@ -24,6 +24,9 @@ def parse_args() -> dict[str, int]:
 def main() -> None:
     print("=== Inventory System Analysis ===")
     inventory: dict[str, int] = parse_args()
+    if not inventory:
+        print("Inventory is empty.")
+        return
     print("Got inventory: ", inventory)
     print("Item list: ", list(inventory.keys()))
     total_quantity = sum(inventory.values())
