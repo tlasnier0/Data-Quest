@@ -19,7 +19,7 @@ def ParseCheck() -> bool:
 
 def PrintScores(scores: list[int]) -> None:
     total: int = 0
-    high: int = 0
+    high: int = scores[0]
     low: int = scores[0]
     print("Scores processed: [", end="")
     for i, number in enumerate(scores, start=1):
@@ -43,13 +43,16 @@ def PrintScores(scores: list[int]) -> None:
 
 def main() -> None:
     print("=== Player Score Analytics ===")
-    if not ParseCheck():
-        raise ParseError("No scores provided. Usage: python3 "
-                         "ft_score_analytics.py <score1> <score2> ...")
-    scores: list[int] = []
-    for number in sys.argv[1:]:
-        scores.append(int(number))
-    PrintScores(scores)
+    try:
+        if not ParseCheck():
+            raise ParseError("No scores provided. Usage: python3 "
+                             "ft_score_analytics.py <score1> <score2> ...")
+        scores: list[int] = []
+        for number in sys.argv[1:]:
+            scores.append(int(number))
+        PrintScores(scores)
+    except ParseError as e:
+        print(e)
 
 
 if __name__ == "__main__":
