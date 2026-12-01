@@ -20,7 +20,7 @@ achievement = [
 
 def gen_player_achievements() -> set[str]:
     n = random.randint(3, 8)
-    achievement_set = set()
+    achievement_set: set[str] = set()
     for i in range(n):
         j = random.randint(0, len(achievement) - 1)
         achievement_set.add(achievement[j])
