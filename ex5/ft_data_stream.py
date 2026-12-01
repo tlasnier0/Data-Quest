@@ -25,6 +25,7 @@ def main() -> None:
     events: list[tuple[str, str]] = []
     stream = gen_event()
 
+    print("=== Game Data Stream Processor ===\n")
     for i in range(1000):
         player, action = next(stream)
         print(f"Event {i}: Player {player} did action {action}")
