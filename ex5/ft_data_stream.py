@@ -11,9 +11,9 @@ def gen_event() -> typing.Generator[tuple[str, str], None, None]:
                events[random.randint(0, len(events) - 1)])
 
 
-def consume_event(events: list[tuple[str,
-                                     str]]) -> typing.Generator[tuple[str,
-                                                                      str]]:
+def consume_event(
+        events: list[tuple[str, str]],
+        ) -> typing.Generator[tuple[str, str], None, None]:
     while len(events) > 0:
         to_pop: int = random.randint(0, len(events) - 1)
         event = events[to_pop]
@@ -31,7 +31,6 @@ def main() -> None:
         print(f"Event {i}: Player {player} did action {action}")
 
     for i in range(10):
-        player, action = next(stream)
         events.append(next(stream))
     print("Built list of 10 events:", events)
 
